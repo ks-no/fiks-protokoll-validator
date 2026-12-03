@@ -32,9 +32,9 @@ namespace KS.FiksProtokollValidator.TestSessionCleanUp
                 .AddCommandLine(args)
                 .Build();
 
-            var options = new DbContextOptionsBuilder<FiksIOMessageDBContext>()
-                .UseSqlServer(configuration.GetConnectionString("DefaultConnection"))
-                .Options;
+            var optionsBuilder = new DbContextOptionsBuilder<FiksIOMessageDBContext>();
+            FiksIOMessageDBContext.UsePostgres(optionsBuilder, configuration.GetConnectionString("DefaultConnection"));
+            var options = optionsBuilder.Options;
             var context = new FiksIOMessageDBContext(options);
 
             Log.Information($"Starting to delete records older than {numberOfDays * -1} days in database.");
@@ -43,7 +43,7 @@ namespace KS.FiksProtokollValidator.TestSessionCleanUp
             foreach (var testSession in testSessions)
             {
 
-                if (testSession.CreatedAt < DateTime.Now.AddDays(numberOfDays))
+                if (testSession.CreatedAt < DateTime.UtcNow.AddDays(numberOfDays))
                 {
                     foreach (var fiksRequest in testSession.FiksRequests)
                     {

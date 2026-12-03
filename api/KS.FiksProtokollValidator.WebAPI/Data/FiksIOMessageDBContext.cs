@@ -23,6 +23,14 @@ namespace KS.FiksProtokollValidator.WebAPI.Data
         {
             modelBuilder.Entity<TestCase>().HasIndex(t => t.TestId).IsUnique();
         }
+
+        // Felles oppsett for Postgres, slik at WebAPI, dotnet ef og TestSessionCleanUp bruker samme navnekonvensjon
+        public static DbContextOptionsBuilder UsePostgres(DbContextOptionsBuilder optionsBuilder, string connectionString)
+        {
+            return optionsBuilder
+                .UseNpgsql(connectionString)
+                .UseSnakeCaseNamingConvention();
+        }
     }
     
     public class FiksIOMessageDBContextFactory : IDesignTimeDbContextFactory<FiksIOMessageDBContext>
@@ -37,7 +45,7 @@ namespace KS.FiksProtokollValidator.WebAPI.Data
             var connectionString = configuration.GetConnectionString("DefaultConnection");
 
             var optionsBuilder = new DbContextOptionsBuilder<FiksIOMessageDBContext>();
-            optionsBuilder.UseSqlServer(connectionString);
+            FiksIOMessageDBContext.UsePostgres(optionsBuilder, connectionString);
 
             return new FiksIOMessageDBContext(optionsBuilder.Options);
         }

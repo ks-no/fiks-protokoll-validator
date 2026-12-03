@@ -72,7 +72,7 @@ namespace KS.FiksProtokollValidator.WebAPI
                 services.AddHostedService<TjenerMessagesSubscriber>();
                 services.AddHostedService<KlientMessagesSubscriber>();
                 services.AddDbContext<FiksIOMessageDBContext>(options =>
-                    options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
+                    FiksIOMessageDBContext.UsePostgres(options, Configuration.GetConnectionString("DefaultConnection")));
                 services.AddSingleton<ISendMessageService, SendMessageService>();
             }
 
