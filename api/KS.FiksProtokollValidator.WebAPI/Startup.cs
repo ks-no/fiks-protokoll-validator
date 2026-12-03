@@ -59,10 +59,19 @@ namespace KS.FiksProtokollValidator.WebAPI
 
             services.AddControllers();
 
-            if (appSettings.StandaloneMode)
+            var connectionString = Configuration.GetConnectionString("DefaultConnection");
+            if (appSettings.DatabaseProvider == DatabaseProvider.Sqlite)
+            {
+                services.AddDbContext<FiksIOMessageDBContext>(options => options.UseSqlite(connectionString));
+            }
+            else
             {
                 services.AddDbContext<FiksIOMessageDBContext>(options =>
-                    options.UseSqlite(Configuration.GetConnectionString("DefaultConnection")));
+                    FiksIOMessageDBContext.UsePostgres(options, connectionString));
+            }
+
+            if (appSettings.StandaloneMode)
+            {
                 services.AddSingleton<ISendMessageService, MockSendMessageService>();
             }
             else
@@ -71,8 +80,6 @@ namespace KS.FiksProtokollValidator.WebAPI
                 services.AddSingleton(fiksProtokollServicesManager);
                 services.AddHostedService<TjenerMessagesSubscriber>();
                 services.AddHostedService<KlientMessagesSubscriber>();
-                services.AddDbContext<FiksIOMessageDBContext>(options =>
-                    FiksIOMessageDBContext.UsePostgres(options, Configuration.GetConnectionString("DefaultConnection")));
                 services.AddSingleton<ISendMessageService, SendMessageService>();
             }
 
