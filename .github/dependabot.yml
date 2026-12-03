@@ -49,6 +49,10 @@ updates:
       time: "04:32"
       timezone: Europe/Oslo
     open-pull-requests-limit: 15
+    ignore:
+      # TS 7 støttes ennå ikke av vue-tsc og typescript-eslint
+      - dependency-name: "typescript"
+        versions: [">=7.0.0"]
     groups:
       all-deps:
         patterns:
