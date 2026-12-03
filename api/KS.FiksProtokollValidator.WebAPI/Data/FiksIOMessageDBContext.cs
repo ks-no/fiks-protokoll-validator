@@ -1,7 +1,10 @@
+using System;
 using System.IO;
+using System.Linq;
 using KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Microsoft.Extensions.Configuration;
 
 namespace KS.FiksProtokollValidator.WebAPI.Data
@@ -22,9 +25,29 @@ namespace KS.FiksProtokollValidator.WebAPI.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<TestCase>().HasIndex(t => t.TestId).IsUnique();
+
+            if (Database.IsSqlite())
+            {
+                MarkDateTimesAsUtcOnRead(modelBuilder);
+            }
         }
 
-        // Felles oppsett for Postgres, slik at WebAPI, dotnet ef og TestSessionCleanUp bruker samme navnekonvensjon
+        private static void MarkDateTimesAsUtcOnRead(ModelBuilder modelBuilder)
+        {
+            var utcConverter = new ValueConverter<DateTime, DateTime>(
+                value => value,
+                value => DateTime.SpecifyKind(value, DateTimeKind.Utc));
+
+            var dateTimeProperties = modelBuilder.Model.GetEntityTypes()
+                .SelectMany(entityType => entityType.GetProperties())
+                .Where(property => property.ClrType == typeof(DateTime));
+
+            foreach (var property in dateTimeProperties)
+            {
+                property.SetValueConverter(utcConverter);
+            }
+        }
+
         public static DbContextOptionsBuilder UsePostgres(DbContextOptionsBuilder optionsBuilder, string connectionString)
         {
             return optionsBuilder

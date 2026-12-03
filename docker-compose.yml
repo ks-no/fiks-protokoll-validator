@@ -8,8 +8,16 @@ services:
       POSTGRES_PASSWORD: "Dev#FiksProtokollValidator1234"
     ports:
       - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fiks_protokoll_validator -d fiks_protokoll_validator"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
   fiks-protokoll-validator-api:
     image: fiks-protokoll-validator-api
+    depends_on:
+      fiks-protokoll-validator-postgres:
+        condition: service_healthy
     volumes:
       - ./etc/fiks/fiks-io:/etc/fiks/fiks-io
       - ./etc/fiks/ks-certs:/etc/fiks/ks-certs
