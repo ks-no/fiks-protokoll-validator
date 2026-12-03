@@ -142,7 +142,7 @@ namespace KS.FiksProtokollValidator.WebAPI.FiksIO
 
                     var responseMessage = new FiksResponse
                     {
-                        ReceivedAt = DateTime.Now,
+                        ReceivedAt = DateTime.UtcNow,
                         Type = mottattMeldingArgs.Melding.MeldingType,
                         FiksPayloads = payloads,
                         IsAsiceVerified = isAsiceVerified,

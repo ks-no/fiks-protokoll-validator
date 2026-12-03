@@ -42,6 +42,7 @@ namespace KS.FiksProtokollValidator.WebAPI.Controllers
             var testSession = new TestSession()
             {
                 Id = Guid.NewGuid(),
+                CreatedAt = DateTime.UtcNow
             };
             
             // Set testSessionId as a cookie
@@ -77,7 +78,7 @@ namespace KS.FiksProtokollValidator.WebAPI.Controllers
             var testSession = new TestSession()
             {
                 Id = Guid.NewGuid(),
-                CreatedAt = DateTime.Now
+                CreatedAt = DateTime.UtcNow
             };
             
             // Set testSessionId as a cookie

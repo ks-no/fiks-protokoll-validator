@@ -12,11 +12,11 @@ namespace KS.FiksProtokollValidator.WebAPI.FiksIO.Connection
         {
             var messageId = Guid.NewGuid();
 
-            fiksRequest.SentAt = DateTime.Now;
+            fiksRequest.SentAt = DateTime.UtcNow;
             fiksRequest.FiksResponses ??= new List<FiksResponse>();
             fiksRequest.FiksResponses.Add(new FiksResponse
             {
-                ReceivedAt = DateTime.Now,
+                ReceivedAt = DateTime.UtcNow,
                 Type = fiksRequest.TestCase.MessageType + ".resultat",
                 IsAsiceVerified = true,
                 PayloadErrors = string.Empty,
