@@ -76,7 +76,10 @@ namespace KS.FiksProtokollValidator.WebAPI.TjenerValidator.Validation
         private void writeSchemaToDisk(string messageType)
         {
             var content = GetSchemaFromAssembly(messageType);
-            File.WriteAllText(Path.Combine(SchemasDirectory, $"{messageType}.schema.json"), content);
+            var path = Path.Combine(SchemasDirectory, $"{messageType}.schema.json");
+            var tmpPath = $"{path}.{Guid.NewGuid():N}.tmp";
+            File.WriteAllText(tmpPath, content);
+            File.Move(tmpPath, path, overwrite: true);
         }
 
         private string GetSchemaFromAssembly(string messagename)
