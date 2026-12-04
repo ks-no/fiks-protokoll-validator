@@ -122,7 +122,7 @@ namespace KS.FiksProtokollValidator.WebAPI.Controllers
                 isNewTestSession = true;
             }
            
-            testSession.CreatedAt = DateTime.Now;
+            testSession.CreatedAt = DateTime.UtcNow;
 
             testSession.FiksRequests ??= new List<FiksRequest>();
             

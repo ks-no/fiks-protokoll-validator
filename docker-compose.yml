@@ -1,16 +1,23 @@
 version: '3'
 services:
-  fiks-protokoll-validator-sqlexpress:
-    image: docker-all.artifactory.fiks.ks.no/fiks-mssql-2022:latest
+  fiks-protokoll-validator-postgres:
+    image: postgres:17
     environment:
-      MSSQL_SA_PASSWORD: "Dev#FiksProtokollValidator1234"
-      MSSQL_PID: "Developer"
-      ACCEPT_EULA: "Y"
+      POSTGRES_DB: "fiks_protokoll_validator"
+      POSTGRES_USER: "fiks_protokoll_validator"
+      POSTGRES_PASSWORD: "Dev#FiksProtokollValidator1234"
     ports:
-      - "127.0.0.1:1433:1433"
-      - "127.0.0.1:1434:1434/udp"
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fiks_protokoll_validator -d fiks_protokoll_validator"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
   fiks-protokoll-validator-api:
     image: fiks-protokoll-validator-api
+    depends_on:
+      fiks-protokoll-validator-postgres:
+        condition: service_healthy
     volumes:
       - ./etc/fiks/fiks-io:/etc/fiks/fiks-io
       - ./etc/fiks/ks-certs:/etc/fiks/ks-certs
@@ -19,7 +26,7 @@ services:
       ASPNETCORE_ENVIRONMENT: "DockerCompose"
       ENVIRONMENT: "DockerCompose"
       AMQP_IGNORE_SSL_ERROR: "true"
-      fiksProtokollValidator_ConnectionStrings__DefaultConnection: "Data Source=fiks-protokoll-validator-sqlexpress;Initial Catalog=fiks-protokoll-validator;database=fiks-protokoll-validator;User Id=SA;Password=Dev#FiksProtokollValidator1234;TrustServerCertificate=True"
+      fiksProtokollValidator_ConnectionStrings__DefaultConnection: "Host=fiks-protokoll-validator-postgres;Port=5432;Database=fiks_protokoll_validator;Username=fiks_protokoll_validator;Password=Dev#FiksProtokollValidator1234"
       fiksProtokollValidator_AppSettings__FiksIOConfig__MaskinPortenTokenUrl: "http://oidc-mock:8080/oidc-provider-mock/token"
     ports:
       - "127.0.0.1:64558:64558"
