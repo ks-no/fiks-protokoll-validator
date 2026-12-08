@@ -185,7 +185,7 @@ OBS: For Windows og OSX vil man få begge deler installert hvis man bruker Docke
 #### Database
 **Dette må kun gjøres første gang**:
 
-Start sqlexpress i docker ved å kjøre `docker-compose up fiks-protokoll-validator-sqlexpress`.
+Start postgres i docker ved å kjøre `docker-compose up fiks-protokoll-validator-postgres`.
 Sørg for at din config (appsettings.Development.json) peker til riktig database.
 
 **Oppdater databasen:**
