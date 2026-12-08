@@ -68,7 +68,7 @@ namespace KS.FiksProtokollValidator.WebAPI.FiksIO.Connection
                 }
             }
 
-            fiksRequest.SentAt = DateTime.Now;
+            fiksRequest.SentAt = DateTime.UtcNow;
             var result = await connectionService.FiksIOClient.Send(messageRequest, payloads).ConfigureAwait(false);
 
             return result.MeldingId;

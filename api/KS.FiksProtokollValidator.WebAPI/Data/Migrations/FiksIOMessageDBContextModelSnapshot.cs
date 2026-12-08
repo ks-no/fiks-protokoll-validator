@@ -3,8 +3,8 @@ using System;
 using KS.FiksProtokollValidator.WebAPI.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
@@ -17,307 +17,373 @@ namespace KS.FiksProtokollValidator.WebAPI.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.13")
-                .HasAnnotation("Relational:MaxIdentifierLength", 128);
+                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
+            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.FiksExpectedResponseMessageType", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksExpectedResponseMessageType", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("ExpectedResponseMessageType")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("expected_response_message_type");
 
                     b.Property<string>("TestCaseTestId")
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("text")
+                        .HasColumnName("test_case_test_id");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_fiks_expected_response_message_type");
 
-                    b.HasIndex("TestCaseTestId");
+                    b.HasIndex("TestCaseTestId")
+                        .HasDatabaseName("ix_fiks_expected_response_message_type_test_case_test_id");
 
-                    b.ToTable("FiksExpectedResponseMessageType");
+                    b.ToTable("fiks_expected_response_message_type", (string)null);
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.FiksPayload", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksPayload", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int?>("FiksResponseId")
-                        .HasColumnType("int");
+                        .HasColumnType("integer")
+                        .HasColumnName("fiks_response_id");
 
                     b.Property<string>("Filename")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("filename");
 
                     b.Property<byte[]>("Payload")
-                        .HasColumnType("varbinary(max)");
+                        .HasColumnType("bytea")
+                        .HasColumnName("payload");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_fiks_payload");
 
-                    b.HasIndex("FiksResponseId");
+                    b.HasIndex("FiksResponseId")
+                        .HasDatabaseName("ix_fiks_payload_fiks_response_id");
 
-                    b.ToTable("FiksPayload");
+                    b.ToTable("fiks_payload", (string)null);
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.FiksRequest", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksRequest", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
 
                     b.Property<int?>("CustomPayloadFileId")
-                        .HasColumnType("int");
+                        .HasColumnType("integer")
+                        .HasColumnName("custom_payload_file_id");
 
                     b.Property<Guid>("MessageGuid")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("uuid")
+                        .HasColumnName("message_guid");
 
                     b.Property<DateTime>("SentAt")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("sent_at");
 
                     b.Property<string>("TestCaseTestId")
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("text")
+                        .HasColumnName("test_case_test_id");
 
                     b.Property<Guid?>("TestSessionId")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("uuid")
+                        .HasColumnName("test_session_id");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_fiks_request");
 
-                    b.HasIndex("CustomPayloadFileId");
+                    b.HasIndex("CustomPayloadFileId")
+                        .HasDatabaseName("ix_fiks_request_custom_payload_file_id");
 
-                    b.HasIndex("TestCaseTestId");
+                    b.HasIndex("TestCaseTestId")
+                        .HasDatabaseName("ix_fiks_request_test_case_test_id");
 
-                    b.HasIndex("TestSessionId");
+                    b.HasIndex("TestSessionId")
+                        .HasDatabaseName("ix_fiks_request_test_session_id");
 
-                    b.ToTable("FiksRequest");
+                    b.ToTable("fiks_request", (string)null);
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.FiksRequestPayload", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksRequestPayload", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Filename")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("filename");
 
                     b.Property<byte[]>("Payload")
-                        .HasColumnType("varbinary(max)");
+                        .HasColumnType("bytea")
+                        .HasColumnName("payload");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_fiks_request_payload");
 
-                    b.ToTable("FiksRequestPayload");
+                    b.ToTable("fiks_request_payload", (string)null);
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.FiksResponse", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksResponse", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<Guid?>("FiksRequestId")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("uuid")
+                        .HasColumnName("fiks_request_id");
 
                     b.Property<bool>("IsAsiceVerified")
-                        .HasColumnType("bit");
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_asice_verified");
 
                     b.Property<string>("PayloadErrors")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("payload_errors");
 
                     b.Property<DateTime>("ReceivedAt")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("received_at");
 
                     b.Property<string>("Type")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("type");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_fiks_response");
 
-                    b.HasIndex("FiksRequestId");
+                    b.HasIndex("FiksRequestId")
+                        .HasDatabaseName("ix_fiks_response_fiks_request_id");
 
-                    b.ToTable("FiksResponse");
+                    b.ToTable("fiks_response", (string)null);
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.FiksResponseTest", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksResponseTest", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("ExpectedValue")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("expected_value");
 
                     b.Property<string>("PayloadQuery")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("payload_query");
 
                     b.Property<string>("TestCaseTestId")
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("text")
+                        .HasColumnName("test_case_test_id");
 
                     b.Property<int>("ValueType")
-                        .HasColumnType("int");
+                        .HasColumnType("integer")
+                        .HasColumnName("value_type");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_fiks_response_test");
 
-                    b.HasIndex("TestCaseTestId");
+                    b.HasIndex("TestCaseTestId")
+                        .HasDatabaseName("ix_fiks_response_test_test_case_test_id");
 
-                    b.ToTable("FiksResponseTest");
+                    b.ToTable("fiks_response_test", (string)null);
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.TestCase", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.TestCase", b =>
                 {
                     b.Property<string>("TestId")
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("text")
+                        .HasColumnName("test_id");
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("description");
 
                     b.Property<string>("ExpectedResult")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("expected_result");
 
                     b.Property<string>("MessageType")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("message_type");
 
                     b.Property<string>("Operation")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("operation");
 
                     b.Property<string>("PayloadAttachmentFileNames")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("payload_attachment_file_names");
 
                     b.Property<string>("PayloadFileName")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("payload_file_name");
 
                     b.Property<string>("Protocol")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("protocol");
 
                     b.Property<string>("SamplePath")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("sample_path");
 
                     b.Property<string>("Situation")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("situation");
 
                     b.Property<bool>("Supported")
-                        .HasColumnType("bit");
+                        .HasColumnType("boolean")
+                        .HasColumnName("supported");
 
                     b.Property<string>("TestName")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("test_name");
 
                     b.Property<string>("TestStep")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("text")
+                        .HasColumnName("test_step");
 
-                    b.HasKey("TestId");
+                    b.HasKey("TestId")
+                        .HasName("pk_test_cases");
 
                     b.HasIndex("TestId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasDatabaseName("ix_test_cases_test_id");
 
-                    b.ToTable("TestCases");
+                    b.ToTable("test_cases", (string)null);
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.TestSession", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.TestSession", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
 
                     b.Property<Guid>("RecipientId")
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("uuid")
+                        .HasColumnName("recipient_id");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_test_sessions");
 
-                    b.ToTable("TestSessions");
+                    b.ToTable("test_sessions", (string)null);
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.FiksExpectedResponseMessageType", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksExpectedResponseMessageType", b =>
                 {
-                    b.HasOne("KS.FiksProtokollValidator.WebAPI.Models.TestCase", null)
+                    b.HasOne("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.TestCase", null)
                         .WithMany("ExpectedResponseMessageTypes")
-                        .HasForeignKey("TestCaseTestId");
+                        .HasForeignKey("TestCaseTestId")
+                        .HasConstraintName("fk_fiks_expected_response_message_type_test_cases_test_case_te");
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.FiksPayload", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksPayload", b =>
                 {
-                    b.HasOne("KS.FiksProtokollValidator.WebAPI.Models.FiksResponse", null)
+                    b.HasOne("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksResponse", null)
                         .WithMany("FiksPayloads")
-                        .HasForeignKey("FiksResponseId");
+                        .HasForeignKey("FiksResponseId")
+                        .HasConstraintName("fk_fiks_payload_fiks_response_fiks_response_id");
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.FiksRequest", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksRequest", b =>
                 {
-                    b.HasOne("KS.FiksProtokollValidator.WebAPI.Models.FiksRequestPayload", "CustomPayloadFile")
+                    b.HasOne("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksRequestPayload", "CustomPayloadFile")
                         .WithMany()
-                        .HasForeignKey("CustomPayloadFileId");
+                        .HasForeignKey("CustomPayloadFileId")
+                        .HasConstraintName("fk_fiks_request_fiks_request_payload_custom_payload_file_id");
 
-                    b.HasOne("KS.FiksProtokollValidator.WebAPI.Models.TestCase", "TestCase")
+                    b.HasOne("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.TestCase", "TestCase")
                         .WithMany()
-                        .HasForeignKey("TestCaseTestId");
+                        .HasForeignKey("TestCaseTestId")
+                        .HasConstraintName("fk_fiks_request_test_cases_test_case_test_id");
 
-                    b.HasOne("KS.FiksProtokollValidator.WebAPI.Models.TestSession", null)
+                    b.HasOne("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.TestSession", null)
                         .WithMany("FiksRequests")
-                        .HasForeignKey("TestSessionId");
+                        .HasForeignKey("TestSessionId")
+                        .HasConstraintName("fk_fiks_request_test_sessions_test_session_id");
 
                     b.Navigation("CustomPayloadFile");
 
                     b.Navigation("TestCase");
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.FiksResponse", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksResponse", b =>
                 {
-                    b.HasOne("KS.FiksProtokollValidator.WebAPI.Models.FiksRequest", null)
+                    b.HasOne("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksRequest", null)
                         .WithMany("FiksResponses")
-                        .HasForeignKey("FiksRequestId");
+                        .HasForeignKey("FiksRequestId")
+                        .HasConstraintName("fk_fiks_response_fiks_request_fiks_request_id");
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.FiksResponseTest", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksResponseTest", b =>
                 {
-                    b.HasOne("KS.FiksProtokollValidator.WebAPI.Models.TestCase", null)
+                    b.HasOne("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.TestCase", null)
                         .WithMany("FiksResponseTests")
-                        .HasForeignKey("TestCaseTestId");
+                        .HasForeignKey("TestCaseTestId")
+                        .HasConstraintName("fk_fiks_response_test_test_cases_test_case_test_id");
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.FiksRequest", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksRequest", b =>
                 {
                     b.Navigation("FiksResponses");
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.FiksResponse", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.FiksResponse", b =>
                 {
                     b.Navigation("FiksPayloads");
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.TestCase", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.TestCase", b =>
                 {
                     b.Navigation("ExpectedResponseMessageTypes");
 
                     b.Navigation("FiksResponseTests");
                 });
 
-            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.Models.TestSession", b =>
+            modelBuilder.Entity("KS.FiksProtokollValidator.WebAPI.TjenerValidator.Models.TestSession", b =>
                 {
                     b.Navigation("FiksRequests");
                 });

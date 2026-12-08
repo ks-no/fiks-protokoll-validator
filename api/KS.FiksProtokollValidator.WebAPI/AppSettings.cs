@@ -5,8 +5,15 @@ namespace KS.FiksProtokollValidator.WebAPI
     public class AppSettings
     {
         public bool StandaloneMode { get; set; }
+        public DatabaseProvider DatabaseProvider { get; set; } = DatabaseProvider.Postgres;
         public ValidatorFiksIOConfig TjenerValidatorFiksIOConfig { get; set; }
         public ValidatorFiksIOConfig KlientValidatorFiksIOConfig { get; set; }
+    }
+
+    public enum DatabaseProvider
+    {
+        Postgres,
+        Sqlite
     }
 
     public class ValidatorFiksIOConfig

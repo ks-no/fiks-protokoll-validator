@@ -134,7 +134,7 @@ namespace KS.FiksProtokollValidator.WebAPI.Controllers
                 testSession = new TestSession()
                 {
                     Id = Guid.NewGuid(),
-                    CreatedAt = DateTime.Now
+                    CreatedAt = DateTime.UtcNow
                 };
                 newTestSession = true;
             }

@@ -69,7 +69,7 @@ namespace KS.FiksProtokollValidator.WebAPI
 
             app.MapHealthChecks("/api/healthz");
 
-            MigrateAndSeedDatabase(app, standaloneMode);
+            MigrateAndSeedDatabase(app);
 
             startup.Configure(app, appBuilder.Environment);
 
@@ -87,7 +87,7 @@ namespace KS.FiksProtokollValidator.WebAPI
             app.Run();
         }
         
-        private static void MigrateAndSeedDatabase(IHost host, bool standaloneMode)
+        private static void MigrateAndSeedDatabase(IHost host)
         {
             Log.Information("Running migrations and seeding data");
             using (var scope = host.Services.CreateScope())
@@ -96,7 +96,8 @@ namespace KS.FiksProtokollValidator.WebAPI
                 try
                 {
                     var context = services.GetRequiredService<FiksIOMessageDBContext>();
-                    if (standaloneMode)
+                    // SQLite brukes bare lokalt og har ingen migreringer, så skjemaet lages direkte fra modellen
+                    if (context.Database.IsSqlite())
                     {
                         context.Database.EnsureCreated();
                     }
